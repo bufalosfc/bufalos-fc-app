@@ -68,9 +68,10 @@
   (()=>{
     'use strict';
     const officialUrl='https://www.bufalosfc.com/';
-    const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
-    // Solo el icono instalado redirige al sitio oficial. En navegador siempre se muestran los dos botones.
-    if(standalone){window.location.replace(officialUrl);return;}
+    // La marca launch=pwa solo la agrega el manifiesto al abrir desde el icono instalado.
+    // Así, abrir esta URL desde cualquier navegador nunca provoca una redirección automática.
+    const isInstalledAppLaunch = new URLSearchParams(window.location.search).get('launch') === 'pwa';
+    if(isInstalledAppLaunch){window.location.replace(officialUrl);return;}
 
     const androidGuide=document.getElementById('androidGuide');
     const iphoneGuide=document.getElementById('iphoneGuide');
