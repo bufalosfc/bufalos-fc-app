@@ -4,8 +4,8 @@ ESTA ENTREGA CONTIENE ÚNICAMENTE LOS ARCHIVOS PÚBLICOS DE LA PÁGINA PWA.
 No contiene Code.gs, Index.html, contraseñas, PIN, hojas de cálculo ni datos de jugadores.
 
 URL CONFIGURADA
-La página ya apunta a la implementación de Apps Script suministrada por el administrador:
-https://script.google.com/macros/s/AKfycby8fsiuVTfnmeNjqj-e329rusn8mjzX97fu4PGkB2ypCJzOdn85Ga7XEmwNiTLObv0y/exec
+La página de instalación dirige al sitio web oficial del club:
+https://www.bufalosfc.com/
 
 CONTENIDO
 - index.html: página de acceso e instrucciones de instalación para iPhone.
@@ -29,7 +29,7 @@ USO EN IPHONE
 2. Tocar Compartir.
 3. Seleccionar Añadir a pantalla de inicio.
 4. Confirmar Añadir.
-Al abrir el icono instalado, se abrirá el acceso BÚFALOS FC y luego el aplicativo.
+Al abrir el icono instalado, se redirigirá directamente a https://www.bufalosfc.com/. No se mostrará el formulario ni una pantalla intermedia de Apps Script.
 
 USO EN ANDROID
 Abrir la dirección de GitHub Pages en Chrome. Cuando el navegador ofrezca instalar, usar Instalar aplicación.

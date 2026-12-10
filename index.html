@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#111111">
-  <meta name="description" content="Acceso e instalación de la aplicación oficial de BÚFALOS FC.">
+  <meta name="description" content="Instala BÚFALOS FC y abre directamente el sitio web oficial.">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -41,8 +41,8 @@
     <section class="panel">
       <img class="logo" src="./icon-192.png" alt="Icono BÚFALOS FC">
       <h1>BÚFALOS FC</h1>
-      <p class="sub">Tu club, tu carné y toda la información deportiva en un solo lugar.</p>
-      <button class="btn primary" id="openApp">ABRIR APLICATIVO</button>
+      <p class="sub">Instala el acceso oficial de BÚFALOS FC. Al abrir el icono desde tu celular, entrarás directamente a <b>bufalosfc.com</b>.</p>
+      <a class="btn primary" href="https://www.bufalosfc.com/">VISITAR SITIO WEB</a>
       <button class="btn secondary" id="installBtn">INSTALAR APLICATIVO</button>
       <button class="btn secondary" id="iosHelpBtn" style="display:none">CÓMO INSTALAR EN IPHONE</button>
       <section id="iosGuide" aria-live="polite">
@@ -56,33 +56,24 @@
       <p class="hint">La instalación no tiene costo. Se requiere conexión a internet para utilizar el aplicativo.</p>
     </section>
   </main>
-  <section id="appView" aria-label="Aplicativo BÚFALOS FC"><iframe id="appFrame" title="Aplicativo BÚFALOS FC" allow="camera; microphone; geolocation; clipboard-read; clipboard-write; fullscreen; autoplay" allowfullscreen></iframe></section>
   <section id="offline"><div class="panel"><h1>Sin conexión</h1><p class="sub">BÚFALOS FC necesita internet para conectarse al sistema.</p><button class="btn primary" onclick="location.reload()">REINTENTAR</button></div></section>
   <script>
   (()=>{
     'use strict';
-    const appUrl=String(window.BFC_APP_SCRIPT_URL||'').trim();
     const landing=document.getElementById('landing');
-    const appView=document.getElementById('appView');
-    const frame=document.getElementById('appFrame');
     const installBtn=document.getElementById('installBtn');
     const iosHelp=document.getElementById('iosHelpBtn');
     const iosGuide=document.getElementById('iosGuide');
     const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
     const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
-    if(!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec(?:\?.*)?$/.test(appUrl)){
-      document.querySelector('.sub').textContent='La dirección del aplicativo todavía no está configurada. Contacta al administrador del club.';
-      document.getElementById('openApp').disabled=true;
-    }
-    function openApp(){if(!appUrl)return;frame.src=appUrl;landing.style.display='none';appView.style.display='block';}
-    document.getElementById('openApp').addEventListener('click',openApp);
+    // Al abrir desde el icono instalado, enviar directamente al sitio web oficial.
+    if(standalone){ window.location.replace('https://www.bufalosfc.com/'); return; }
     if(ios&&!standalone)iosHelp.style.display='flex';
     iosHelp.addEventListener('click',()=>{iosGuide.style.display=iosGuide.style.display==='block'?'none':'block';});
     document.getElementById('closeGuide').addEventListener('click',()=>{iosGuide.style.display='none';});
     let installPrompt=null;
     window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;installBtn.style.display='flex';});
     installBtn.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.style.display='none';});
-    if(standalone)openApp();
     window.addEventListener('offline',()=>document.getElementById('offline').style.display='flex');
     window.addEventListener('online',()=>document.getElementById('offline').style.display='none');
     if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
