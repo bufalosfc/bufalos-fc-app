@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Acceso e instalación de la aplicación oficial de BÚFALOS FC.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="BÚFALOS FC">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <title>BÚFALOS FC | Aplicación oficial</title>
+  <style>
+    :root{font-family:Arial,Helvetica,sans-serif;color-scheme:dark;background:#101114;color:#fff}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#101114}
+    body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+    .wrap{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:28px 18px}
+    .panel{width:min(100%,480px);text-align:center;background:#1b1d22;border:1px solid #343740;border-radius:22px;padding:30px 24px;box-shadow:0 18px 55px #0008}
+    .logo{width:104px;height:104px;object-fit:contain;margin:0 auto 16px;display:block}
+    h1{font-size:26px;letter-spacing:1.5px;margin:0 0 8px} .sub{color:#c7c9ce;line-height:1.5;margin:0 auto 22px;max-width:380px}
+    .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;border:0;border-radius:12px;padding:13px 16px;margin:10px 0 0;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none}
+    .primary{background:#b00020;color:white}.secondary{background:#30343d;color:white;border:1px solid #4a4f5b}
+    .hint{font-size:12px;line-height:1.5;color:#aeb2bb;margin:18px auto 0;max-width:390px}
+    #installBtn{display:none}#iosGuide{display:none;text-align:left;margin-top:18px;padding:16px;border-radius:14px;background:#252830;border:1px solid #454a55}
+    #iosGuide h2{font-size:17px;margin:0 0 12px;text-align:center} .step{display:flex;gap:12px;align-items:flex-start;margin:12px 0;color:#e7e8eb;line-height:1.4;font-size:14px}
+    .num{flex:0 0 26px;height:26px;border-radius:50%;background:#b00020;display:grid;place-items:center;font-weight:700}
+    .shareIcon{display:inline-grid;place-items:center;width:22px;height:22px;border:1.5px solid #fff;border-radius:5px;font-size:15px;line-height:1;margin:0 3px;vertical-align:middle}
+    #appView{display:none;position:fixed;inset:0;background:#111;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+    #appFrame{width:100%;height:100%;border:0;background:#fff}
+    #offline{display:none;position:fixed;inset:0;z-index:10;background:#111;align-items:center;justify-content:center;padding:28px;text-align:center}
+    #offline .panel{max-width:400px}
+    @media(prefers-reduced-motion:no-preference){.panel{animation:appear .35s ease-out}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+  </style>
+  <script src="./config.js"></script>
+</head>
+<body>
+  <main class="wrap" id="landing">
+    <section class="panel">
+      <img class="logo" src="./icon-192.png" alt="Icono BÚFALOS FC">
+      <h1>BÚFALOS FC</h1>
+      <p class="sub">Tu club, tu carné y toda la información deportiva en un solo lugar.</p>
+      <button class="btn primary" id="openApp">ABRIR APLICATIVO</button>
+      <button class="btn secondary" id="installBtn">INSTALAR APLICATIVO</button>
+      <button class="btn secondary" id="iosHelpBtn" style="display:none">CÓMO INSTALAR EN IPHONE</button>
+      <section id="iosGuide" aria-live="polite">
+        <h2>Instalar BÚFALOS FC en tu iPhone</h2>
+        <div class="step"><span class="num">1</span><span>Abre esta página en <b>Safari</b>. Si estás en WhatsApp u otro navegador, usa la opción para abrir en Safari.</span></div>
+        <div class="step"><span class="num">2</span><span>Toca el botón <b>Compartir</b> de Safari <span class="shareIcon">↑</span> (el cuadrado con la flecha).</span></div>
+        <div class="step"><span class="num">3</span><span>Desplázate por las opciones y selecciona <b>Añadir a pantalla de inicio</b>.</span></div>
+        <div class="step"><span class="num">4</span><span>Confirma con <b>Añadir</b>. El icono de BÚFALOS FC quedará en la pantalla de inicio.</span></div>
+        <button class="btn primary" id="closeGuide">ENTENDIDO</button>
+      </section>
+      <p class="hint">La instalación no tiene costo. Se requiere conexión a internet para utilizar el aplicativo.</p>
+    </section>
+  </main>
+  <section id="appView" aria-label="Aplicativo BÚFALOS FC"><iframe id="appFrame" title="Aplicativo BÚFALOS FC" allow="camera; microphone; geolocation; clipboard-read; clipboard-write; fullscreen; autoplay" allowfullscreen></iframe></section>
+  <section id="offline"><div class="panel"><h1>Sin conexión</h1><p class="sub">BÚFALOS FC necesita internet para conectarse al sistema.</p><button class="btn primary" onclick="location.reload()">REINTENTAR</button></div></section>
+  <script>
+  (()=>{
+    'use strict';
+    const appUrl=String(window.BFC_APP_SCRIPT_URL||'').trim();
+    const landing=document.getElementById('landing');
+    const appView=document.getElementById('appView');
+    const frame=document.getElementById('appFrame');
+    const installBtn=document.getElementById('installBtn');
+    const iosHelp=document.getElementById('iosHelpBtn');
+    const iosGuide=document.getElementById('iosGuide');
+    const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+    if(!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec(?:\?.*)?$/.test(appUrl)){
+      document.querySelector('.sub').textContent='La dirección del aplicativo todavía no está configurada. Contacta al administrador del club.';
+      document.getElementById('openApp').disabled=true;
+    }
+    function openApp(){if(!appUrl)return;frame.src=appUrl;landing.style.display='none';appView.style.display='block';}
+    document.getElementById('openApp').addEventListener('click',openApp);
+    if(ios&&!standalone)iosHelp.style.display='flex';
+    iosHelp.addEventListener('click',()=>{iosGuide.style.display=iosGuide.style.display==='block'?'none':'block';});
+    document.getElementById('closeGuide').addEventListener('click',()=>{iosGuide.style.display='none';});
+    let installPrompt=null;
+    window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;installBtn.style.display='flex';});
+    installBtn.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.style.display='none';});
+    if(standalone)openApp();
+    window.addEventListener('offline',()=>document.getElementById('offline').style.display='flex');
+    window.addEventListener('online',()=>document.getElementById('offline').style.display='none');
+    if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+  })();
+  </script>
+</body>
+</html>
