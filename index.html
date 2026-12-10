@@ -1,47 +1,103 @@
 <!doctype html>
-<html lang="es"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111111"><meta name="description" content="Instala BÚFALOS FC en tu celular y accede directamente al sitio web oficial.">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="BÚFALOS FC">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<title>BÚFALOS FC | Instalar aplicación</title>
-<style>
-:root{font-family:Arial,Helvetica,sans-serif;color-scheme:dark;background:#101114;color:#fff}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#101114}body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-.wrap{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:26px 18px}.panel{width:min(100%,480px);text-align:center;background:#1b1d22;border:1px solid #343740;border-radius:22px;padding:30px 24px;box-shadow:0 18px 55px #0008}
-.logo{width:104px;height:104px;object-fit:contain;margin:0 auto 16px;display:block}h1{font-size:27px;letter-spacing:1.4px;margin:0 0 9px}.sub{color:#c7c9ce;line-height:1.5;margin:0 auto 24px;max-width:390px}
-.option{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:58px;border:0;border-radius:13px;padding:14px 16px;margin:12px 0 0;font-size:16px;font-weight:700;cursor:pointer;color:#fff;background:#b00020}.option.iphone{background:#30343d;border:1px solid #555b68}.option:focus-visible,.action:focus-visible{outline:3px solid #fff;outline-offset:3px}.symbol{font-size:23px;line-height:1}
-.guide{display:none;text-align:left;margin-top:14px;padding:16px;border-radius:14px;background:#252830;border:1px solid #454a55}.guide h2{font-size:17px;margin:0 0 12px;text-align:center}.step{display:flex;gap:12px;align-items:flex-start;margin:12px 0;color:#e7e8eb;line-height:1.45;font-size:14px}.num{flex:0 0 26px;height:26px;border-radius:50%;background:#b00020;display:grid;place-items:center;font-weight:700}
-.action{display:block;text-align:center;text-decoration:none;background:#b00020;color:#fff;border:0;border-radius:10px;padding:12px;margin-top:12px;font-weight:700;width:100%;cursor:pointer}.hint{font-size:12px;line-height:1.5;color:#aeb2bb;margin:20px auto 0;max-width:390px}
-#offline{display:none;position:fixed;inset:0;z-index:10;background:#111;align-items:center;justify-content:center;padding:28px;text-align:center}#offline .panel{max-width:400px}
-@media(prefers-reduced-motion:no-preference){.panel{animation:appear .3s ease-out}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
-</style></head><body>
-<main class="wrap" id="landing"><section class="panel">
-<img class="logo" src="./icon-192.png" alt="BÚFALOS FC"><h1>BÚFALOS FC</h1>
-<p class="sub">Instala nuestra aplicación en tu celular. Cuando abras el icono, ingresarás directamente a la página oficial <b>www.bufalosfc.com</b>.</p>
-<button class="option" id="androidBtn" type="button"><span class="symbol">🤖</span> DESCARGAR PARA ANDROID</button>
-<section class="guide" id="androidGuide" aria-live="polite"><h2>Instalar en Android</h2>
-<div class="step"><span class="num">1</span><span>Abre esta página en <b>Google Chrome</b>.</span></div>
-<div class="step"><span class="num">2</span><span>Si aparece la opción de instalación, toca <b>Instalar</b>. Si no aparece, toca el menú de los tres puntos de Chrome y selecciona <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.</span></div>
-<div class="step"><span class="num">3</span><span>Confirma la instalación. El icono de BÚFALOS FC aparecerá en tu celular.</span></div>
-<button class="action" id="androidInstall" type="button" style="display:none">INSTALAR AHORA</button></section>
-<button class="option iphone" id="iphoneBtn" type="button"><span class="symbol"></span> DESCARGAR PARA IPHONE</button>
-<section class="guide" id="iphoneGuide" aria-live="polite"><h2>Instalar en iPhone</h2>
-<div class="step"><span class="num">1</span><span>Abre esta página en <b>Safari</b>. Si estás en WhatsApp u otro navegador, elige abrirla en Safari.</span></div>
-<div class="step"><span class="num">2</span><span>Toca el botón <b>Compartir</b> de Safari (el cuadrado con la flecha hacia arriba).</span></div>
-<div class="step"><span class="num">3</span><span>Busca y selecciona <b>Añadir a pantalla de inicio</b>.</span></div>
-<div class="step"><span class="num">4</span><span>Confirma tocando <b>Añadir</b>. El icono de BÚFALOS FC quedará en la pantalla de inicio.</span></div></section>
-<p class="hint">La instalación es gratuita. Necesitas conexión a internet para utilizar los servicios del club.</p>
-</section></main>
-<section id="offline"><div class="panel"><h1>Sin conexión</h1><p class="sub">BÚFALOS FC necesita internet para conectarse al sitio oficial.</p><button class="action" onclick="location.reload()">REINTENTAR</button></div></section>
-<script>(()=>{'use strict';
-const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
-if(standalone){window.location.replace('https://www.bufalosfc.com/');return;}
-const ag=document.getElementById('androidGuide'),ig=document.getElementById('iphoneGuide');
-document.getElementById('androidBtn').addEventListener('click',()=>{ag.style.display=ag.style.display==='block'?'none':'block';ig.style.display='none';});
-document.getElementById('iphoneBtn').addEventListener('click',()=>{ig.style.display=ig.style.display==='block'?'none':'block';ag.style.display='none';});
-let deferredPrompt=null;const install=document.getElementById('androidInstall');
-window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredPrompt=event;install.style.display='block';});
-install.addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;install.style.display='none';});
-window.addEventListener('offline',()=>document.getElementById('offline').style.display='flex');window.addEventListener('online',()=>document.getElementById('offline').style.display='none');
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
-})();</script></body></html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Instala BÚFALOS FC en Android o iPhone y accede al sitio oficial.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="BÚFALOS FC">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <title>BÚFALOS FC | Instalación</title>
+  <style>
+    :root{font-family:Arial,Helvetica,sans-serif;color-scheme:dark;background:#101114;color:#fff}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#101114}
+    body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+    .wrap{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:28px 18px}
+    .panel{width:min(100%,480px);text-align:center;background:#1b1d22;border:1px solid #343740;border-radius:22px;padding:30px 24px;box-shadow:0 18px 55px #0008}
+    .logo{width:104px;height:104px;object-fit:contain;margin:0 auto 16px;display:block}
+    h1{font-size:26px;letter-spacing:1.5px;margin:0 0 8px}.sub{color:#c7c9ce;line-height:1.5;margin:0 auto 22px;max-width:380px}
+    .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;border:0;border-radius:12px;padding:13px 16px;margin:11px 0 0;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none}
+    .android{background:#b00020;color:white}.iphone{background:#30343d;color:white;border:1px solid #4a4f5b}
+    .hint{font-size:12px;line-height:1.5;color:#aeb2bb;margin:18px auto 0;max-width:390px}
+    .guide{display:none;text-align:left;margin-top:16px;padding:16px;border-radius:14px;background:#252830;border:1px solid #454a55;color:#e7e8eb;font-size:14px;line-height:1.5}
+    .guide h2{font-size:17px;margin:0 0 10px;text-align:center}.guide ol{padding-left:22px;margin:8px 0}.guide li{margin:8px 0}
+    .close{background:#454a55;color:#fff;min-height:42px;font-size:14px}
+    @media(prefers-reduced-motion:no-preference){.panel{animation:appear .35s ease-out}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+  </style>
+</head>
+<body>
+  <main class="wrap" id="landing">
+    <section class="panel">
+      <img class="logo" src="./icon-192.png" alt="BÚFALOS FC">
+      <h1>BÚFALOS FC</h1>
+      <p class="sub">Instala la aplicación de BÚFALOS FC en tu celular. Al abrir el icono instalado, ingresarás directamente a <b>www.bufalosfc.com</b>.</p>
+      <button class="btn android" id="androidBtn" type="button">DESCARGAR PARA ANDROID</button>
+      <button class="btn iphone" id="iphoneBtn" type="button">DESCARGAR PARA IPHONE</button>
+
+      <section class="guide" id="androidGuide" aria-live="polite">
+        <h2>Instalar BÚFALOS FC en Android</h2>
+        <p id="androidPromptText">Si Chrome muestra la opción de instalación, confirma con <b>Instalar</b>.</p>
+        <ol>
+          <li>Abre esta página directamente en <b>Google Chrome</b>.</li>
+          <li>Toca el menú de tres puntos <b>⋮</b> de Chrome.</li>
+          <li>Selecciona <b>Instalar aplicación</b> o <b>Agregar a pantalla principal</b>.</li>
+          <li>Confirma la instalación. Después abre el icono BÚFALOS FC.</li>
+        </ol>
+        <button class="btn close" type="button" data-close="androidGuide">CERRAR</button>
+      </section>
+
+      <section class="guide" id="iphoneGuide" aria-live="polite">
+        <h2>Instalar BÚFALOS FC en iPhone</h2>
+        <ol>
+          <li>Abre esta página en <b>Safari</b>. Si estás en otro navegador, ábrela en Safari.</li>
+          <li>Toca el botón <b>Compartir</b> <b>↑</b> (cuadrado con flecha).</li>
+          <li>Selecciona <b>Añadir a pantalla de inicio</b>.</li>
+          <li>Confirma con <b>Añadir</b>. Luego abre el icono BÚFALOS FC.</li>
+        </ol>
+        <button class="btn close" type="button" data-close="iphoneGuide">CERRAR</button>
+      </section>
+      <p class="hint">La instalación es gratuita. Se requiere conexión a internet para utilizar los servicios del club.</p>
+    </section>
+  </main>
+  <script>
+  (()=>{
+    'use strict';
+    const officialUrl='https://www.bufalosfc.com/';
+    const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+    // Solo el icono instalado redirige al sitio oficial. En navegador siempre se muestran los dos botones.
+    if(standalone){window.location.replace(officialUrl);return;}
+
+    const androidGuide=document.getElementById('androidGuide');
+    const iphoneGuide=document.getElementById('iphoneGuide');
+    let installPrompt=null;
+    window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;});
+
+    document.getElementById('androidBtn').addEventListener('click',async()=>{
+      if(installPrompt){
+        installPrompt.prompt();
+        try{await installPrompt.userChoice;}catch(e){}
+        installPrompt=null;
+      }else{
+        androidGuide.style.display=androidGuide.style.display==='block'?'none':'block';
+        iphoneGuide.style.display='none';
+      }
+    });
+    document.getElementById('iphoneBtn').addEventListener('click',()=>{
+      iphoneGuide.style.display=iphoneGuide.style.display==='block'?'none':'block';
+      androidGuide.style.display='none';
+    });
+    document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>{
+      document.getElementById(button.getAttribute('data-close')).style.display='none';
+    }));
+    if('serviceWorker'in navigator){
+      window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(error=>console.error('Error registrando PWA:',error)));
+    }
+  })();
+  </script>
+</body>
+</html>
