@@ -1,4 +1,6 @@
-const CACHE_NAME = "bufalos-fc-shell-v1";
+
+const CACHE_NAME = "bufalos-fc-shell-v2";
+
 const SHELL_FILES = [
   "./",
   "./index.html",
@@ -10,13 +12,21 @@ const SHELL_FILES = [
 ];
 
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL_FILES)));
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL_FILES))
+  );
   self.skipWaiting();
 });
 
 self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))))
+    caches.keys().then(keys =>
+      Promise.all(
+        keys
+          .filter(key => key !== CACHE_NAME)
+          .map(key => caches.delete(key))
+      )
+    )
   );
   self.clients.claim();
 });
@@ -24,9 +34,9 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const request = event.request;
   const url = new URL(request.url);
-  // Solo se almacenan recursos del contenedor PWA. Nunca se cachean
-  // datos del jugador, sesiones, pagos ni respuestas de Apps Script.
+
   if (url.origin !== self.location.origin || request.method !== "GET") return;
+
   event.respondWith(
     fetch(request).then(response => {
       if (response && response.ok) {
@@ -34,6 +44,10 @@ self.addEventListener("fetch", event => {
         caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
       }
       return response;
-    }).catch(() => caches.match(request).then(cached => cached || caches.match("./index.html")))
+    }).catch(() =>
+      caches.match(request).then(
+        cached => cached || caches.match("./index.html")
+      )
+    )
   );
 });
