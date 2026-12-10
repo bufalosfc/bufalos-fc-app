@@ -1,42 +1,11 @@
-BÚFALOS FC — PÁGINA PWA DE INSTALACIÓN (GRATUITA)
+BÚFALOS FC — actualización de la pantalla de instalación
 
-ESTA ENTREGA CONTIENE ÚNICAMENTE LOS ARCHIVOS PÚBLICOS DE LA PÁGINA PWA.
-No contiene Code.gs, Index.html, contraseñas, PIN, hojas de cálculo ni datos de jugadores.
+Reemplaza en la raíz del repositorio bufalosfc/bufalos-fc-app únicamente:
+1. index.html
+2. service-worker.js
 
-URL CONFIGURADA
-La página de instalación dirige al sitio web oficial del club:
-https://www.bufalosfc.com/
+No reemplaces ni borres manifest.webmanifest ni los iconos existentes.
 
-CONTENIDO
-- index.html: página de acceso e instrucciones de instalación para iPhone.
-- config.js: dirección actual del aplicativo Apps Script.
-- manifest.webmanifest: nombre, iconos y modo de instalación.
-- service-worker.js: caché de los archivos públicos de la página PWA.
-- icon-192.png, icon-512.png y apple-touch-icon.png: iconos.
+La pantalla mostrará siempre las dos opciones: DESCARGAR PARA ANDROID y DESCARGAR PARA IPHONE. Cada botón despliega sus instrucciones. Al abrir el acceso instalado (modo aplicación independiente), redirige a https://www.bufalosfc.com/.
 
-PUBLICACIÓN GRATUITA EN GITHUB PAGES
-1. En GitHub, crea un repositorio nuevo llamado bufalos-fc-app. Puede ser público.
-2. Sube TODOS los archivos que están dentro de esta carpeta PWA (no subas la carpeta contenedora ni los archivos Code.gs / Index.html).
-3. En el repositorio, entra a Settings > Pages.
-4. En Build and deployment, selecciona Deploy from a branch.
-5. Selecciona la rama main y la carpeta /(root); guarda.
-6. Espera a que GitHub Pages publique el sitio. La dirección tendrá la forma:
-   https://TU_USUARIO.github.io/bufalos-fc-app/
-7. Abre esa dirección en un navegador para probarla.
-
-USO EN IPHONE
-1. Abrir la dirección de GitHub Pages en Safari.
-2. Tocar Compartir.
-3. Seleccionar Añadir a pantalla de inicio.
-4. Confirmar Añadir.
-Al abrir el icono instalado, se redirigirá directamente a https://www.bufalosfc.com/. No se mostrará el formulario ni una pantalla intermedia de Apps Script.
-
-USO EN ANDROID
-Abrir la dirección de GitHub Pages en Chrome. Cuando el navegador ofrezca instalar, usar Instalar aplicación.
-
-IMPORTANTE
-- iPhone no permite que una página web se instale automáticamente: el usuario debe confirmar Añadir a pantalla de inicio.
-- Esta PWA requiere internet para usar Apps Script y Google Sheets.
-- El service worker solo almacena los archivos públicos de esta página; no almacena información privada ni financiera.
-- No reemplaza ni modifica el proyecto de Apps Script.
-- Antes de anunciar la instalación a todos los jugadores, probar el acceso y el inicio de sesión en un iPhone y un Android.
+Se retiró config.js de la lista del service worker porque ese archivo no existe en el repositorio; también se actualizó el nombre de caché a v2 para renovar la caché anterior.
